@@ -1,4 +1,5 @@
 #include "world.h"
+#include "creature.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,7 +8,7 @@
 int main() {
     srand(time(NULL));
     
-    char world[HEIGHT][WIDTH];
+    Creature* world[HEIGHT][WIDTH];
 
     init_world(world);
     print_world(world);

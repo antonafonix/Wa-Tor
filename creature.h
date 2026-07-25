@@ -22,8 +22,6 @@ typedef struct {
     Creature base;
 } Shark;
 
-Creature creatures[1000];
-
 Fish create_fish(int x, int y, CreatureType type);
 
 Shark create_shark(int x, int y, CreatureType type);

@@ -1,14 +1,16 @@
 #ifndef WORLD_H
 #define WORLD_H
 
+#include "creature.h"
+
 #define HEIGHT 25
 #define WIDTH 25
 #define EMPTY '.'
 #define FISH 'F'
 #define SHARK 'S'
 
-void print_world(const char world[HEIGHT][WIDTH]);
+void print_world(Creature* world[HEIGHT][WIDTH]);
 
-void init_world(char wolrd[HEIGHT][WIDTH]);
+void init_world(Creature* world[HEIGHT][WIDTH]);
 
 #endif
