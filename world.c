@@ -30,8 +30,7 @@ void init_world(char world[HEIGHT][WIDTH]) {
             } else {
                 world[i][j] = EMPTY;
             }
-
-
         }
     }
 }
+

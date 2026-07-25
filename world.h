@@ -1,8 +1,8 @@
 #ifndef WORLD_H
 #define WORLD_H
 
-#define HEIGHT 100
-#define WIDTH 100
+#define HEIGHT 25
+#define WIDTH 25
 #define EMPTY '.'
 #define FISH 'F'
 #define SHARK 'S'
