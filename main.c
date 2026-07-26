@@ -1,3 +1,4 @@
+#include <ncurses.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -10,6 +11,10 @@
 #include "world.h"
 
 int main() {
+    initscr();
+    curs_set(0);
+    noecho();
+
     srand(time(NULL));
 
     Creature* world[HEIGHT][WIDTH];
@@ -34,8 +39,11 @@ int main() {
         }
 
         print_world(world);
+        refresh();
         usleep(200000);
     }
+
+    endwin();
 
     return 0;
 }

@@ -1,5 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -O2
+LDFLAGS = -lncurses
 
 SRCS = $(wildcard *.c)
 OBJS = $(SRCS:.c=.o)
@@ -12,7 +13,7 @@ run: $(TARGET)
 	./$(TARGET)
 
 $(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS)
+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS) $(LDFLAGS)
 
 %.o: %.c $(HEADERS)
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -21,4 +22,3 @@ clean:
 	rm -f $(OBJS) $(TARGET)
 
 .PHONY: all run clean
-
