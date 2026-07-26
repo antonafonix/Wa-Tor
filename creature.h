@@ -1,6 +1,8 @@
 #ifndef CREATURES_H
 #define CREATURES_H
 
+#include <stdbool.h>
+
 typedef enum {
     FISH,
     SHARK
@@ -12,6 +14,7 @@ typedef struct {
     int y;
     unsigned int age;
     unsigned short energy;
+    bool moved;
 } Creature;
 
 typedef struct {
