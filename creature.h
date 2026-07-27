@@ -3,17 +3,13 @@
 
 #include <stdbool.h>
 
-typedef enum {
-    FISH,
-    SHARK
-} CreatureType;
+typedef enum { FISH, SHARK } CreatureType;
 
 typedef struct {
     CreatureType type;
     int x;
     int y;
     unsigned int age;
-    unsigned short energy;
     bool moved;
 } Creature;
 
@@ -22,6 +18,7 @@ typedef struct {
 } Fish;
 
 typedef struct {
+    unsigned short energy;
     Creature base;
 } Shark;
 
