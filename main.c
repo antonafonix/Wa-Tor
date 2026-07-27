@@ -14,6 +14,7 @@ int main() {
     initscr();
     curs_set(0);
     noecho();
+    nodelay(stdscr, TRUE);
 
     srand(time(NULL));
 
@@ -21,7 +22,14 @@ int main() {
 
     init_world(world);
 
-    while (true) {
+    bool running = true;
+
+    while (running) {
+        int ch = getch();
+        if (ch == 'q' || ch == 'Q') {
+            running = false;
+            break;
+        }
         for (int x = 0; x < HEIGHT; x++) {
             for (int y = 0; y < WIDTH; y++) {
                 if (world[x][y] != NULL) {

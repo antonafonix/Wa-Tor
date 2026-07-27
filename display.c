@@ -17,7 +17,5 @@ void print_world(Creature* world[HEIGHT][WIDTH]) {
                 mvprintw(i, j, "S");
             }
         }
-        printf("\n");
     }
-    printf("\n");
 }
