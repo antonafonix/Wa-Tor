@@ -1,11 +1,34 @@
 #include "creature.h"
 
-#include <stdbool.h>
+#include <stdlib.h>
 
-Fish create_fish(int x, int y, CreatureType type) {
-    return (Fish){.base = {type, x, y, 1000, false}};
+Creature* create_fish(int x, int y) {
+    Fish* f = malloc(sizeof(Fish));
+    if (f == NULL) return NULL;
+
+    f->base.type = FISH;
+    f->base.x = x;
+    f->base.y = y;
+    f->base.age = 0;
+    f->base.moved = false;
+    f->base.breed_timer = 0;
+
+    return (Creature*)f;
 }
 
-Shark create_shark(int x, int y, CreatureType type) {
-    return (Shark){.energy = 300, .base = {type, x, y, 2000, false}};
+Creature* create_shark(int x, int y) {
+    Shark* s = malloc(sizeof(Shark));
+    if (s == NULL) return NULL;
+
+    s->base.type = SHARK;
+    s->base.x = x;
+    s->base.y = y;
+    s->base.age = 0;
+    s->base.moved = false;
+    s->base.breed_timer = 0;
+
+    s->starve_timer = 0;
+    s->energy = 300;
+
+    return (Creature*)s;
 }

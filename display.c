@@ -1,21 +1,31 @@
 #include "display.h"
-
 #include <ncurses.h>
-#include <stdio.h>
-#include <stdlib.h>
-
-#include "simulation.h"
+#include "creature.h"
+#include "world.h"
 
 void print_world(Creature* world[HEIGHT][WIDTH]) {
-    for (int i = 0; i < HEIGHT; i++) {
-        for (int j = 0; j < WIDTH; j++) {
-            if (world[i][j] == NULL) {
-                mvprintw(i, j, ".");
-            } else if (world[i][j]->type == FISH) {
-                mvprintw(i, j, "F");
-            } else if (world[i][j]->type == SHARK) {
-                mvprintw(i, j, "S");
+    erase();
+
+    for (int x = 0; x < HEIGHT; x++) {
+        for (int y = 0; y < WIDTH; y++) {
+            
+            if (world[x][y] == NULL) {
+                attron(COLOR_PAIR(3));
+                mvaddch(x, y, '.');
+                attroff(COLOR_PAIR(3));
+            } 
+            else if (world[x][y]->type == FISH) {
+                attron(COLOR_PAIR(1));
+                mvaddch(x, y, 'F');
+                attroff(COLOR_PAIR(1));
+            } 
+            else if (world[x][y]->type == SHARK) {
+                attron(COLOR_PAIR(2));
+                mvaddch(x, y, 'S');
+                attroff(COLOR_PAIR(2));
             }
         }
     }
+
+    refresh();
 }

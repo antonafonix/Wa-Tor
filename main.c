@@ -16,6 +16,13 @@ int main() {
     noecho();
     nodelay(stdscr, TRUE);
 
+    // colors for creatures
+    start_color();
+
+    init_pair(1, COLOR_GREEN, COLOR_BLACK);
+    init_pair(2, COLOR_BLUE, COLOR_BLACK);
+    init_pair(3, COLOR_WHITE, COLOR_BLACK);
+
     srand(time(NULL));
 
     Creature* world[HEIGHT][WIDTH];
@@ -41,7 +48,7 @@ int main() {
         for (int x = 0; x < HEIGHT; x++) {
             for (int y = 0; y < WIDTH; y++) {
                 if (world[x][y] != NULL && !world[x][y]->moved) {
-                    move_creature(world, x, y);
+                    update_creatures(world, x, y);
                 }
             }
         }

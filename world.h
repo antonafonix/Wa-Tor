@@ -3,8 +3,8 @@
 
 #include "creature.h"
 
-#define HEIGHT 28
-#define WIDTH 28
+#define HEIGHT 64
+#define WIDTH 64
 #define EMPTY '.'
 #define FISH 'F'
 #define SHARK 'S'

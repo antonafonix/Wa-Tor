@@ -3,7 +3,11 @@
 
 #include <stdbool.h>
 
-typedef enum { FISH, SHARK } CreatureType;
+#define FISH_BREED_TIME 6
+#define SHARK_BREED_TIME 9
+#define SHARK_STARVE_TIME 7
+
+typedef enum { FISH, SHARK, NONE } CreatureType;
 
 typedef struct {
     CreatureType type;
@@ -11,19 +15,19 @@ typedef struct {
     int y;
     unsigned int age;
     bool moved;
+    int breed_timer;
 } Creature;
-
 typedef struct {
-    Creature base;
+    Creature base; 
 } Fish;
 
 typedef struct {
+    Creature base; 
+    int starve_timer;
     unsigned short energy;
-    Creature base;
 } Shark;
 
-Fish create_fish(int x, int y, CreatureType type);
-
-Shark create_shark(int x, int y, CreatureType type);
+Creature* create_fish(int x, int y);
+Creature* create_shark(int x, int y);
 
 #endif
